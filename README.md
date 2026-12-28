@@ -21,6 +21,7 @@ Edit the `DEFAULTS` part at the top of `app.js`: poster year, message, bottom li
 
 - `index.html`: the page
 - `app.js`: how it works
+- `messages.js`: the ready-made birthday messages; add or change them here
 - `assets.js`: poster artwork and fonts
 - `vendor/selfie/`: background remover (MediaPipe Selfie Segmentation by Google, Apache License 2.0)
 

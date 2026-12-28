@@ -285,6 +285,30 @@ for (const t of ['dragleave', 'drop']) addEventListener(t, e => { e.preventDefau
 addEventListener('drop', e => { const f = [...e.dataTransfer.files].find(f => f.type.startsWith('image/')); if (f) openPhoto(f); });
 addEventListener('paste', e => { const f = [...e.clipboardData.files].find(f => f.type.startsWith('image/')); if (f) { e.preventDefault(); openPhoto(f); } });
 
+// ---------- Ready-made messages (the words are in messages.js) ----------
+function useMessage(t) { $('msg').value = t; redraw(); }
+function listMessages() {
+  const only = $('kind').value, now = $('msg').value.trim(), out = [];
+  for (const [kind, all] of Object.entries(MESSAGES)) {
+    if (only && only !== kind) continue;
+    const h = document.createElement('h3'); h.textContent = kind; out.push(h);
+    for (const t of all) {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.setAttribute('aria-pressed', t === now);
+      b.addEventListener('click', () => { useMessage(t); $('book').close(); }); out.push(b);
+    }
+  }
+  $('list').replaceChildren(...out); $('list').scrollTop = 0;
+}
+$('kind').append(new Option('All messages', ''), ...Object.keys(MESSAGES).map(k => new Option(k, k)));
+$('kind').addEventListener('change', listMessages);
+$('pick').addEventListener('click', () => { listMessages(); $('book').showModal(); });
+$('bookClose').addEventListener('click', () => $('book').close());
+$('book').addEventListener('click', e => { if (e.target === $('book')) $('book').close(); });
+$('surprise').addEventListener('click', () => {   // stays in the group picked last
+  const pool = ($('kind').value ? MESSAGES[$('kind').value] : Object.values(MESSAGES).flat()).filter(t => t !== $('msg').value.trim());
+  if (pool.length) useMessage(pool[Math.floor(Math.random() * pool.length)]);
+});
+
 // ---------- Saving ----------
 const show = () => { $('status').scrollIntoView({ block: 'center' }); return false; };
 function ready() {
