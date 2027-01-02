@@ -9,9 +9,9 @@ https://mbbdayposting.github.io/
 
 If it does not open, go to **Settings > Pages**, set **Branch** to `main` and `/ (root)`, then **Save**.
 
-## Add the church logo for everyone
+## Church logo
 
-Upload the logo to the repository with the exact name `logo.png`, beside `index.html`. A see-through background looks best.
+The Seventh-day Adventist logo is built in (`logo.png`). To change it, replace that file and keep the same name.
 
 ## Change the default words
 

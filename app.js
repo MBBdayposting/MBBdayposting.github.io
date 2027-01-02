@@ -267,13 +267,6 @@ function days() { const n = new Date(2028, +$('month').value + 1, 0).getDate(), 
 $('month').addEventListener('change', () => { days(); redraw(); }); $('day').addEventListener('change', redraw);
 for (const id of ['c1', 'c2', 'c3']) $(id).addEventListener('input', () => { store.set(id, $(id).value); redraw(); });
 $('form').addEventListener('submit', e => e.preventDefault());
-$('logo').addEventListener('change', async e => {
-  const f = e.target.files[0]; e.target.value = ''; if (!f) return; const url = URL.createObjectURL(f);
-  try { const i = await load(url), k = Math.min(1, 400 / Math.max(i.naturalWidth, i.naturalHeight)), c = canvas(i.naturalWidth * k, i.naturalHeight * k); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); logo = c; store.set('logo', c.toDataURL('image/png')); $('nologo').hidden = false; redraw(); }
-  catch (x) { status('The logo could not be opened. Please use a JPG or PNG.', true); }
-  URL.revokeObjectURL(url);
-});
-$('nologo').addEventListener('click', async () => { store.set('logo', null); $('nologo').hidden = true; await siteLogo(); redraw(); });
 $('reset').addEventListener('click', () => {
   if ((photo || $('name').value) && !confirm('Clear this poster and start a new one?')) return;
   job++; photo = sprite = null; ptr.clear(); pad.classList.remove('on'); $('tools').hidden = true; $('photoLabel').textContent = 'Choose photo'; $('line').checked = true;
@@ -335,7 +328,7 @@ try { $('share').hidden = !(navigator.canShare && navigator.canShare({ files: [n
 // ---------- Start ----------
 async function siteLogo() {   // logo.png in the repository is used for everyone
   logo = null;
-  try { const r = await fetch('logo.png'); if (r.ok) logo = await load(URL.createObjectURL(await r.blob())); } catch (e) {}
+  try { const r = await fetch('logo.png?v=1'); if (r.ok) logo = await load(URL.createObjectURL(await r.blob())); } catch (e) {}
 }
 (async () => {
   $('month').replaceChildren(...MONTHS.map((m, i) => new Option(m, i)));
@@ -347,7 +340,7 @@ async function siteLogo() {   // logo.png in the repository is used for everyone
   await Promise.all(fonts.map(f => f.load().catch(() => {})));
   [art.back, art.front, art.gifts] = await Promise.all([load(ASSETS.back), load(ASSETS.front), load(ASSETS.gifts)]);
   redraw();
-  const mine = store.get('logo');
-  if (mine) { try { logo = await load(mine); $('nologo').hidden = false; } catch (e) { await siteLogo(); } } else await siteLogo();
+  store.set('logo', null);   // older versions let people upload their own logo
+  await siteLogo();
   redraw();
 })();

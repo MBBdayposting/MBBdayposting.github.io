@@ -89,12 +89,10 @@ main{grid-template-columns:minmax(0,1fr);gap:22px;padding:18px 18px 100px}
   <div><label for="msg">Message</label><textarea id="msg" maxlength="320"></textarea>
     <div class="row msgtools"><button type="button" id="pick">Ready-made messages</button><button type="button" id="surprise">Surprise me</button></div></div>
   <div><label for="tag">Bottom line</label><input type="text" id="tag" maxlength="60"></div>
-  <details><summary>Church name and logo</summary><div>
+  <details><summary>Church name</summary><div>
     <div><label for="c1">First line</label><input type="text" id="c1" maxlength="50"></div>
     <div><label for="c2">Second line</label><input type="text" id="c2" maxlength="50"></div>
     <div><label for="c3">Third line</label><input type="text" id="c3" maxlength="50"></div>
-    <div><input class="vh" type="file" id="logo" accept="image/*"><label class="file wide" for="logo">Choose logo</label></div>
-    <button type="button" id="nologo" hidden>Remove my logo</button>
     <p class="hint" style="margin:0">These are remembered on this device only.</p>
   </div></details>
   <button type="button" id="reset">Start a new poster</button>
@@ -113,6 +111,6 @@ main{grid-template-columns:minmax(0,1fr);gap:22px;padding:18px 18px 100px}
 </dialog>
 <script src="assets.js?v=3"></script>
 <script src="messages.js?v=2"></script>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
