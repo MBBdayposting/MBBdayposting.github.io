@@ -3,42 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b5135">
+<meta name="theme-color" content="#0d3b82">
 <title>Malacoma-B Birthday Poster Maker</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b5135'/%3E%3Cellipse cx='16' cy='13' rx='7' ry='8.5' fill='%23eeb136'/%3E%3Cpath d='M16 21v7' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d3b82'/%3E%3Cellipse cx='16' cy='13' rx='7' ry='8.5' fill='%23eeb136'/%3E%3Cpath d='M16 21v7' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
 <style>
-:root{--green:#0b5135;--ink:#17382a;--soft:#51685c;--line:#c9d8ce;--bg:#eef4ef;--gold:#eeb136}
+:root{--blue:#0d3b82;--ink:#1a2b47;--soft:#52617a;--line:#c8d3e4;--bg:#eef3fa;--gold:#eeb136}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 Outfit,system-ui,sans-serif}
-header{background:var(--green);color:#fff;padding:16px 28px;border-bottom:5px solid var(--gold)}
+header{background:var(--blue);color:#fff;padding:16px 28px;border-bottom:5px solid var(--gold)}
 h1{margin:0;font-size:22px;font-weight:700;line-height:1.2}
-header p{margin:2px 0 0;font-size:15px;color:#d5e8dc}
+header p{margin:2px 0 0;font-size:15px;color:#d5e2f5}
 main{display:grid;grid-template-columns:minmax(330px,420px) minmax(0,1fr);gap:32px;max-width:1240px;margin:0 auto;padding:28px}
 .controls{display:flex;flex-direction:column;gap:22px}
 fieldset,details{border:0;margin:0;padding:0;min-width:0}
 label,legend{display:block;font-weight:600;padding:0;margin-bottom:6px}
-input[type=text],input[type=number],select,textarea{width:100%;min-height:46px;padding:10px 12px;border:1px solid #8fa899;border-radius:8px;background:#fff;color:inherit;font:inherit}
+input[type=text],input[type=number],select,textarea{width:100%;min-height:46px;padding:10px 12px;border:1px solid #8392ab;border-radius:8px;background:#fff;color:inherit;font:inherit}
 textarea{resize:vertical;min-height:120px}
-input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--green)}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--blue)}
 .date{display:grid;grid-template-columns:1.6fr 1fr 1.1fr;gap:10px}
 .date label{font-weight:500;font-size:14px;margin-bottom:3px;color:var(--soft)}
-button,.file{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;border:1px solid var(--green);border-radius:8px;background:#fff;color:var(--green);font:inherit;font-weight:600;cursor:pointer;margin:0}
-button:hover,.file:hover{background:#e2efe6}
-.main{background:var(--green);color:#fff}.main:hover{background:#083d28}
+button,.file{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;border:1px solid var(--blue);border-radius:8px;background:#fff;color:var(--blue);font:inherit;font-weight:600;cursor:pointer;margin:0}
+button:hover,.file:hover{background:#e1eaf7}
+.main{background:var(--blue);color:#fff}.main:hover{background:#092c63}
 button:disabled{opacity:.55;cursor:default}
 .wide{width:100%}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 :focus-visible,.vh:focus-visible+label{outline:3px solid #c98612;outline-offset:2px}
 .tools{margin-top:16px;display:grid;gap:10px}
 .slider{display:grid;grid-template-columns:62px 1fr;align-items:center;gap:10px}.slider label{margin:0;font-weight:500}
-.check{display:flex;align-items:center;gap:10px;min-height:34px;margin:0;font-weight:500}.check input{width:20px;height:20px;accent-color:var(--green);margin:0}
+.check{display:flex;align-items:center;gap:10px;min-height:34px;margin:0;font-weight:500}.check input{width:20px;height:20px;accent-color:var(--blue);margin:0}
 .row{display:flex;gap:10px}.row>*{flex:1}
 .hint{margin:8px 0 0;font-size:14.5px;color:var(--soft)}
 #status{min-height:22px;margin:8px 0 0;font-size:15px}#status.bad{color:#a3231b;font-weight:600}
 summary{cursor:pointer;font-weight:600;padding:8px 0}details>div{display:grid;gap:12px;padding-top:8px}
 .stage{position:sticky;top:20px;align-self:start;display:flex;flex-direction:column;align-items:center;gap:14px}
-.poster{position:relative;width:min(100%,calc((100vh - 200px)*.70696));aspect-ratio:1240/1754;background:#fff;box-shadow:0 6px 28px rgba(11,81,53,.22)}
+.poster{position:relative;width:min(100%,calc((100vh - 200px)*.70696));aspect-ratio:1240/1754;background:#fff;box-shadow:0 6px 28px rgba(13,59,130,.22)}
 canvas{display:block;width:100%;height:100%}
 #pad{position:absolute;left:0;top:15%;width:62%;height:51%;cursor:pointer}
 #pad.on{cursor:grab;touch-action:none}#pad.drag{cursor:grabbing}
@@ -46,13 +46,13 @@ canvas{display:block;width:100%;height:100%}
 .actions{display:flex;gap:10px;width:100%;max-width:480px}.actions>*{flex:1}
 .msgtools{margin-top:10px}.msgtools>:first-child{flex:1.6}
 dialog{width:min(640px,calc(100vw - 24px));height:min(720px,calc(100dvh - 40px));padding:0;border:0;border-radius:12px;color:inherit;overflow:hidden}
-dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:rgba(6,40,26,.6)}
+dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:rgba(6,22,50,.6)}
 .bookhead{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line)}
 .bookhead h2{margin:0;font-size:20px}.bookhead select{grid-column:1/-1}
 #list{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:4px 18px 20px}
 #list h3{margin:18px 0 8px;font-size:16px}
 #list button{display:block;width:100%;margin:0 0 10px;padding:13px 15px;border-color:var(--line);color:var(--ink);font-weight:500;text-align:left;white-space:pre-line}
-#list button[aria-pressed=true]{border:2px solid var(--green);background:#e2efe6}
+#list button[aria-pressed=true]{border:2px solid var(--blue);background:#e1eaf7}
 @media(max-width:820px){
 header{padding:12px 18px}h1{font-size:20px}
 main{grid-template-columns:minmax(0,1fr);gap:22px;padding:18px 18px 100px}
@@ -111,8 +111,8 @@ main{grid-template-columns:minmax(0,1fr);gap:22px;padding:18px 18px 100px}
   <label for="kind" class="vh">Show messages for</label><select id="kind"></select></div>
   <div id="list"></div>
 </dialog>
-<script src="assets.js?v=2"></script>
+<script src="assets.js?v=3"></script>
 <script src="messages.js?v=2"></script>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

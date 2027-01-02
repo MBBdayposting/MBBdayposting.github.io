@@ -11,7 +11,7 @@ const DEFAULTS = {
 
 const $ = id => document.getElementById(id);
 const W = 1240, H = 1754;
-const GREEN = '#0b4a30', SCRIPT = '"Kaushan Script"', SANS = 'Outfit';
+const BLUE = '#0b2f6b', SCRIPT = '"Kaushan Script"', SANS = 'Outfit';
 const FRAME = { x: 44, y: 286, w: 570, h: 894, r: 40 };
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const view = $('view'), vctx = view.getContext('2d'), pad = $('pad');
@@ -73,8 +73,8 @@ function draw(g, s, preview) {
     g.drawImage(sprite.img, -sprite.img.width / 2, -sprite.img.height / 2);
     g.restore();
   } else if (preview) {
-    rounded(g, FRAME.x, FRAME.y, FRAME.w, FRAME.h, FRAME.r); g.fillStyle = '#dcefe3'; g.fill();
-    g.fillStyle = GREEN; g.textAlign = 'center'; setFont(g, SANS, 40, 600);
+    rounded(g, FRAME.x, FRAME.y, FRAME.w, FRAME.h, FRAME.r); g.fillStyle = '#dce8f7'; g.fill();
+    g.fillStyle = BLUE; g.textAlign = 'center'; setFont(g, SANS, 40, 600);
     g.fillText('Add photo here', FRAME.x + FRAME.w / 2, 720);
   }
 
@@ -84,7 +84,7 @@ function draw(g, s, preview) {
   // Church
   let tx = 720;
   if (logo) { const k = Math.min(100 / logo.width, 100 / logo.height), w = logo.width * k, h = logo.height * k; g.drawImage(logo, 720 + (100 - w) / 2, 58 + (100 - h) / 2, w, h); tx = 838; }
-  g.fillStyle = GREEN; g.textAlign = 'left';
+  g.fillStyle = BLUE; g.textAlign = 'left';
   ['c1', 'c2', 'c3'].forEach((id, i) => { const t = $(id).value; fit(g, t, SANS, 26, i === 2 ? 700 : 500, W - 26 - tx); line(g, t, tx, 60 + i * 32.5, 32.5); });
 
   // Happy Birthday!
@@ -92,18 +92,18 @@ function draw(g, s, preview) {
   line(g, 'Happy', 0, -150, 150); line(g, 'Birthday!', 0, 0, 150); g.restore();
 
   // Message
-  g.textAlign = 'center'; g.fillStyle = '#17382a';
+  g.textAlign = 'center'; g.fillStyle = '#1a2b47';
   let size = 30, lines;
   do { setFont(g, SANS, size, 500); lines = wrap(g, $('msg').value.trim(), 390); size--; } while (size > 17 && lines.length * (size + 1) * 1.42 > 300);
   const lh = (size + 1) * 1.42; let y = 620 + Math.max(0, (270 - lines.length * lh) / 2);
   for (const t of lines) { line(g, t, 989, y, lh); y += lh; }
 
   // Date
-  g.fillStyle = GREEN; fit(g, dateText(), SANS, 39, 700, 392); line(g, dateText(), 1021, 944, 92);
+  g.fillStyle = BLUE; fit(g, dateText(), SANS, 39, 700, 392); line(g, dateText(), 1021, 944, 92);
 
   // Name
   const name = $('name').value.trim() || (preview ? 'Name' : '');
-  g.fillStyle = GREEN; fit(g, name, SCRIPT, 264, 400, 1090); line(g, name, 620, 1130, 300);
+  g.fillStyle = BLUE; fit(g, name, SCRIPT, 264, 400, 1090); line(g, name, 620, 1130, 300);
 
   // Bottom line
   g.fillStyle = '#fff'; fit(g, $('tag').value, SCRIPT, 50, 400, 770); line(g, $('tag').value, 810, 1604, 70);
